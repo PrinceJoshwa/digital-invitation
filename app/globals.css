@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #0a0a0a;
+    overscroll-behavior-y: none;
+  }
+}
+
+@layer utilities {
+  /* 100vh is unreliable in mobile browsers/webviews (address bar resize).
+     Declare the fallback first — unsupported units are ignored by the
+     browser, leaving the vh rule in place instead of collapsing to 0. */
+  .min-h-app {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .h-app {
+    height: 100vh;
+    height: 100dvh;
+  }
+  .min-h-hero {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .text-gold-gradient {
+    background-image: linear-gradient(115deg, #8a6a20, #D4AF37 25%, #FCF6BA 45%, #BF953F 65%, #D4AF37 85%, #8a6a20);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gold-gradient-static {
+    background-image: linear-gradient(180deg, #FCF6BA, #D4AF37 55%, #BF953F);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-emerald-gradient-static {
+    background-image: linear-gradient(180deg, #4a7d54, #2F5233 60%, #1F3D26);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .border-gold-hairline {
+    border-color: rgba(212, 175, 55, 0.35);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Ornamental corner flourish, reused across cards */
+.corner-flourish::before,
+.corner-flourish::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-top: 1px solid rgba(212, 175, 55, 0.55);
+  border-left: 1px solid rgba(212, 175, 55, 0.55);
+  top: 10px;
+  left: 10px;
+}
+.corner-flourish::after {
+  top: auto;
+  left: auto;
+  bottom: 10px;
+  right: 10px;
+  border-top: none;
+  border-left: none;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+  border-right: 1px solid rgba(212, 175, 55, 0.55);
+}
+
+.corner-flourish-emerald::before,
+.corner-flourish-emerald::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-top: 1px solid rgba(47, 82, 51, 0.45);
+  border-left: 1px solid rgba(47, 82, 51, 0.45);
+  top: 10px;
+  left: 10px;
+}
+.corner-flourish-emerald::after {
+  top: auto;
+  left: auto;
+  bottom: 10px;
+  right: 10px;
+  border-top: none;
+  border-left: none;
+  border-bottom: 1px solid rgba(47, 82, 51, 0.45);
+  border-right: 1px solid rgba(47, 82, 51, 0.45);
+}
